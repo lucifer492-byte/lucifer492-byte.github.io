@@ -1,25 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucifer492 Portfolio</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manish — Portfolio</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #0d1117;
-      color: #e6edf3;
-      text-align: center;
-      padding: 50px;
+    :root{
+      --bg:#0b0f12; --card:#0f1417; --muted:#9aa4aa; --accent:#7c4dff; --glass:rgba(255,255,255,0.03);
+      --max-width:980px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
     }
-    h1 { color: #58a6ff; }
-    a { color: #ffa657; text-decoration: none; }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#061018);color:#e6eef6}
+    a{color:inherit}
+    .wrap{max-width:var(--max-width);margin:36px auto;padding:24px}
+
+    header{display:flex;align-items:center;gap:18px}
+    .avatar{width:92px;height:92px;border-radius:14px;background:linear-gradient(135deg,#2b2b2b,#111);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);font-size:20px;box-shadow:0 6px 22px rgba(0,0,0,0.6)}
+
+    .title h1{margin:0;font-size:28px;letter-spacing:0.2px}
+    .title p{margin:6px 0 0;color:var(--muted)}
+
+    main{display:grid;grid-template-columns:1fr 320px;gap:22px;margin-top:22px}
+    @media (max-width:880px){main{grid-template-columns:1fr} .side{order:2}}
+
+    .card{background:linear-gradient(180deg,var(--card),rgba(255,255,255,0.02));padding:18px;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    .hero-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#5a3bff);color:white;border:none}
+
+    h2{margin:0 0 10px 0}
+    .muted{color:var(--muted);font-size:14px}
+
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .skill{background:var(--glass);padding:8px 10px;border-radius:8px;font-size:13px;color:var(--muted)}
+
+    .project{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);margin-bottom:10px}
+    .project .meta{display:flex;gap:10px;align-items:center}
+    .project .meta strong{display:block}
+
+    .books li{margin-bottom:8px}
+
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* small controls */
+    .controls{display:flex;gap:8px;align-items:center}
+    .control-btn{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px;color:var(--muted);cursor:pointer}
+
+    /* editable hint */
+    [contenteditable]{outline:none}
+    .editing{box-shadow:0 0 0 2px rgba(124,77,255,0.12);border-radius:6px}
+
+    .side .card{position:sticky;top:24px}
+
+    .small{font-size:13px;color:var(--muted)}
+
   </style>
 </head>
 <body>
-  <h1>👾 Lucifer492</h1>
-  <p>Gamer • Video Editor • Developer</p>
-  <p>Contact: <a href="mailto:myarika12@gmail.com">myarika12@gmail.com</a></p>
-  <p>Coming Soon 🚀</p>
+  <div class="wrap">
+    <header>
+      <div class="avatar">M</div>
+      <div class="title">
+        <h1 contenteditable="true" id="name">Manish</h1>
+        <p contenteditable="true" id="tagline">Gamer | Video Editor | Developer</p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+          <button class="btn" id="editToggle">Edit</button>
+          <button class="btn" id="downloadBtn">Download HTML</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="main-col">
+        <div class="card">
+          <h2>About</h2>
+          <p class="small muted">(Click <em>Edit</em> to modify any text on the page. You can change this anytime.)</p>
+          <div id="about" contenteditable="true" style="margin-top:12px">I am someone who loves gaming, video editing and building small projects. This section is editable — open the file and change text whenever you want.</div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2>Projects</h2>
+
+          <div class="project">
+            <div class="meta">
+              <div>
+                <strong contenteditable="true">Discord Account</strong>
+                <div class="muted small" contenteditable="true">Link or short description</div>
+              </div>
+            </div>
+            <div><a contenteditable="true" href="#">Edit</a></div>
+          </div>
+
+          <div class="project">
+            <div class="meta">
+              <div>
+                <strong contenteditable="true">Instagram</strong>
+                <div class="muted small" contenteditable="true">@yourhandle - posts & editing samples</div>
+              </div>
+            </div>
+            <div><a contenteditable="true" href="#">Edit</a></div>
+          </div>
+
+          <div class="project">
+            <div class="meta">
+              <div>
+                <strong contenteditable="true">YouTube Channel</strong>
+                <div class="muted small" contenteditable="true">Gaming & app reviews</div>
+              </div>
+            </div>
+            <div><a contenteditable="true" href="#">Edit</a></div>
+          </div>
+
+          <div class="project">
+            <div class="meta">
+              <div>
+                <strong contenteditable="true">Books Recommendation</strong>
+                <div class="muted small" contenteditable="true">Short list of books you like</div>
+              </div>
+            </div>
+            <div><a contenteditable="true" href="#">Edit</a></div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <aside class="side">
+        <div class="card">
+          <h2>Quick info</h2>
+          <p class="small muted">Skills</p>
+          <div class="skills" style="margin-top:10px">
+            <div class="skill" contenteditable="true">Video Editing</div>
+            <div class="skill" contenteditable="true">Gaming</div>
+            <div class="skill" contenteditable="true">Ethical Hacking</div>
+            <div class="skill" contenteditable="true">Data Entry</div>
+          </div>
+
+          <hr style="margin:14px 0;border-color:rgba(255,255,255,0.02)">
+
+          <h3>Books</h3>
+          <ul class="books small" contenteditable="true">
+            <li>Srimad Bhagavad Gita — short e-book</li>
+            <li>Any other book you recommend</li>
+          </ul>
+
+          <hr style="margin:14px 0;border-color:rgba(255,255,255,0.02)">
+
+          <div id="contact" style="margin-top:12px">
+            <h3>Contact</h3>
+            <p class="small">Email: <a href="mailto:myarika12@gmail.com">myarika12@gmail.com</a></p>
+            <p class="small">Links: <br><a href="#" contenteditable="true">Discord</a> · <a href="#" contenteditable="true">Instagram</a> · <a href="#" contenteditable="true">YouTube</a></p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="small">Made with ♥ — Editable portfolio. Press <strong>Edit</strong> to change content in the page. When done, click <strong>Download HTML</strong> to save a copy.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple edit toggle + download current HTML
+    const editToggle = document.getElementById('editToggle');
+    let editing = false;
+    editToggle.addEventListener('click', ()=>{
+      editing = !editing;
+      document.querySelectorAll('[contenteditable]').forEach(el=>{
+        el.contentEditable = editing;
+        if(editing) el.classList.add('editing'); else el.classList.remove('editing');
+      });
+      editToggle.textContent = editing ? 'Stop Editing' : 'Edit';
+    });
+
+    // Download the current page as HTML
+    const downloadBtn = document.getElementById('downloadBtn');
+    downloadBtn.addEventListener('click', ()=>{
+      // Get current HTML string of the document's <html> element
+      const doc = document.documentElement.outerHTML;
+      const blob = new Blob([doc], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'manish-portfolio.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
 </body>
 </html>
